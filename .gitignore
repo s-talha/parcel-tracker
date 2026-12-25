@@ -1,0 +1,18 @@
+target/
+**/target/
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+.factorypath
+
+# OS and logs
+.DS_Store
+*.log
+
+# Local overrides
+.env

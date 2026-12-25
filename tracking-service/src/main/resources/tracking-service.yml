@@ -1,0 +1,23 @@
+server:
+  port: 8082
+spring:
+  application:
+    name: tracking-service
+  flyway:
+    locations: classpath:db/migration/tracking
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/tracking
+    username: ${DB_USER:parcel}
+    password: ${DB_PASSWORD:parcel}
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
+    consumer:
+      group-id: tracking-service
+      auto-offset-reset: earliest
+    producer:
+      acks: all
+      properties:
+        enable.idempotence: true
+app:
+  outbox:
+    enabled: true
